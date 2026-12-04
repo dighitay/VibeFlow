@@ -1,3 +1,4 @@
+
 import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
@@ -6,13 +7,15 @@ import activityRoutes from "./routes/activity.routes.js";
 import playlistRoutes from "./routes/playlist.routes.js";
 
 dotenv.config();
-connectDB();
 
 const app = express();
 
 /* ===== MIDDLEWARE ===== */
 app.use(cors({
-  origin: "http://localhost:3000",
+  origin: [
+    "http://localhost:3000",
+    process.env.CLIENT_URL
+  ].filter(Boolean),
   methods: ["GET", "POST", "PUT", "DELETE"],
   credentials: true
 }));
@@ -24,11 +27,23 @@ app.use("/api/activity", activityRoutes);
 app.use("/api/playlists", playlistRoutes);
 
 app.get("/", (req, res) => {
-  res.send("API is running...");
+  res.send("VibeFlow API is running...");
 });
 
 /* ===== SERVER ===== */
-const PORT = 5001;
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+const PORT = process.env.PORT || 5001;
+
+const startServer = async () => {
+  try {
+    await connectDB();
+
+    app.listen(PORT, "0.0.0.0", () => {
+      console.log(`VibeFlow server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Server startup failed:", error.message);
+    process.exit(1);
+  }
+};
+
+startServer();
