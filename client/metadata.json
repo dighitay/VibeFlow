@@ -1,0 +1,7 @@
+{
+  "name": "VibeFlow: Mood-Based Music Experience",
+  "description": "A dynamic music player that adapts its mood, theme, and recommendations based on your current emotional state, featuring AI-powered vibe insights.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
